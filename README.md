@@ -109,19 +109,20 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <div align="center">
 
-<a href="https://github.com/amar-n67/HospitalFlow/branches"><img src="https://img.shields.io/badge/HospitalFlow-7%20commits-2563EB?style=for-the-badge" alt="HospitalFlow all-branch unique commits" /></a>
-<a href="https://github.com/amar-n67/-AmarShowsBook/branches"><img src="https://img.shields.io/badge/AmarShowsBook-373%20commits-2563EB?style=for-the-badge" alt="AmarShowsBook all-branch unique commits" /></a>
-<img src="https://img.shields.io/badge/Total-380%20commits-238636?style=for-the-badge" alt="380 combined unique commits" />
+<img src="./assets/repository-activity.svg" width="100%" alt="Repository activity: 380 unique commits, 9 branches, 2 projects; AmarShowsBook 373 and HospitalFlow 7" />
 
-**380 combined unique repository commits across 9 branches in 2 projects.**
-
-![Projects](https://img.shields.io/badge/Featured_projects-2-512BD4?style=flat-square) ![Branches](https://img.shields.io/badge/Branches_reviewed-9-2563EB?style=flat-square) ![Experience](https://img.shields.io/badge/Experience-4%2B_years-238636?style=flat-square)
-
-Verified snapshot: 29 November 2026. Commits deduplicated by SHA within each repository across all accessible branches; counts include all authors and are not a personal contribution total.
-
-[View my contribution activity](https://github.com/amar-n67#js-contribution-activity)
+[AmarShowsBook branches](https://github.com/amar-n67/-AmarShowsBook/branches) · [HospitalFlow branches](https://github.com/amar-n67/HospitalFlow/branches)
 
 </div>
+
+### Contribution timeline
+
+[![GitHub contribution activity graph](https://github-readme-activity-graph.vercel.app/graph?username=amar-n67&bg_color=111827&color=c7d2fe&line=818cf8&point=38bdf8&area=true&hide_border=true)](https://github.com/amar-n67#js-contribution-activity)
+
+[View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)
+
+<sub>Repository dashboard: verified snapshot, 29 November 2026; includes all authors and deduplicates commits within each repository across accessible branches. The contribution timeline is a separate third-party view of personal GitHub activity and may omit private or non-default-branch contributions.</sub>
+
 
 ---
 
