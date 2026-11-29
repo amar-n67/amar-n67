@@ -47,3 +47,7 @@ without publishing their names or activity. This is a current-state dashboard,
 not an audit feed for every GitHub event (such as comments or discussions).
 Every collection is paginated. API failures retain the previous complete README.
 No additional token is needed for public repository discovery.
+
+## Learning forks
+
+Public forks are automatically discovered and shown in a separate, expandable learning-library table. They do not contribute upstream commit, branch, issue, or release totals to the original-project activity dashboard. Only original projects receive the expensive all-branch SHA traversal. This keeps ten-minute refreshes practical with large learning libraries and preserves upstream authorship. A newly created original repository still enters the activity table automatically; a new fork enters the learning library automatically. Forking does not execute upstream code or enable its workflows.
