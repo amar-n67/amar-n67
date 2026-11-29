@@ -79,10 +79,13 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <div align="center">
 
-<a href="https://github.com/amar-n67/HospitalFlow/commits/HospitalFlow-Development"><img src="https://img.shields.io/badge/HospitalFlow-7%20commits-2563EB?style=for-the-badge" alt="HospitalFlow default branch commits" /></a>
-<a href="https://github.com/amar-n67/-AmarShowsBook/commits/initial-work"><img src="https://img.shields.io/badge/AmarShowsBook-149%20commits-2563EB?style=for-the-badge" alt="AmarShowsBook default branch commits" /></a>
+<a href="https://github.com/amar-n67/HospitalFlow/branches"><img src="https://img.shields.io/badge/HospitalFlow-7%20commits-2563EB?style=for-the-badge" alt="HospitalFlow all-branch unique commits" /></a>
+<a href="https://github.com/amar-n67/-AmarShowsBook/branches"><img src="https://img.shields.io/badge/AmarShowsBook-373%20commits-2563EB?style=for-the-badge" alt="AmarShowsBook all-branch unique commits" /></a>
+<img src="https://img.shields.io/badge/Total-380%20commits-238636?style=for-the-badge" alt="380 combined unique commits" />
 
-**156 combined default-branch commits** (snapshot: 29 November 2026; excludes other branches and is not a personal authored-commit total).
+**380 combined unique repository commits across 9 branches in 2 projects.**
+
+Verified snapshot: 29 November 2026. Commits deduplicated by SHA within each repository across all accessible branches; counts include all authors and are not a personal contribution total.
 
 [View my contribution activity](https://github.com/amar-n67#js-contribution-activity)
 
