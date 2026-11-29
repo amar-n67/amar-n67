@@ -109,7 +109,7 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**Last successfully pulled:** 29 November 2026, 22:13:02 IST (29 November 2026, 16:43:02 UTC)
+**Last successfully pulled:** 29 November 2026, 22:23:20 IST (29 November 2026, 16:53:20 UTC)
 
 **397 unique commits · 2 branches · 2 original projects · 10 learning forks**
 
@@ -118,32 +118,33 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 | [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 8 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.0% | 0 | 0 | 0 | 0 | 2026-11-29T15:49:07Z |
 | [showTime](https://github.com/amar-n67/showTime) | 389 | 1 | `████████████████████` 98.0% | 1 | 1 | 0 | 0 | 2026-11-29T16:02:04Z |
 
-Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. Public forks are listed separately below for learning; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
+Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. All public repositories, including forks, appear in the visible directory below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
 Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. Latest commit dates are source commit dates.
 
 [View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)
 
 
-<details>
-<summary>Learning library — 10 public forks</summary>
+### All public repositories — 13
 
-| Learning repository | Main language | Description |
-| :--- | :--- | :--- |
-| [learn-abp](https://github.com/amar-n67/learn-abp) | Mixed | Open-source web application framework for ASP.NET Core! Offers an opinionated architecture to build enterprise software solutions with best practices on top of the .NET. Provides the fundamental infrastructure, cross-cutting-concern implementations, startup templates, application modules, UI themes, tooling and documentation. |
-| [learn-aspire](https://github.com/amar-n67/learn-aspire) | Mixed | Aspire is the tool for code-first, extensible, observable dev and deploy. |
-| [learn-aspnetcore](https://github.com/amar-n67/learn-aspnetcore) | Mixed | ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux. |
-| [learn-AspNetCore.Docs](https://github.com/amar-n67/learn-AspNetCore.Docs) | Mixed | Documentation for ASP.NET Core |
-| [learn-CleanArchitecture-ardalis](https://github.com/amar-n67/learn-CleanArchitecture-ardalis) | Mixed | Clean Architecture Solution Template: A proven Clean Architecture Template for ASP.NET Core 10 |
-| [learn-CleanArchitecture-jasontaylordev](https://github.com/amar-n67/learn-CleanArchitecture-jasontaylordev) | Mixed | Clean Architecture Solution Template for ASP.NET Core |
-| [learn-dotnet-starter-kit](https://github.com/amar-n67/learn-dotnet-starter-kit) | Mixed | Production Grade Cloud-Ready .NET 10 Starter Kit (Web API + React Client) with Multitenancy Support, and Clean/Modular Architecture that saves roughly 200+ Development Hours! All Batteries Included. |
-| [learn-EntityFramework.Docs](https://github.com/amar-n67/learn-EntityFramework.Docs) | Mixed | Documentation for Entity Framework Core and Entity Framework 6 |
-| [learn-eShop](https://github.com/amar-n67/learn-eShop) | Mixed | A reference .NET application implementing an eCommerce site |
-| [learn-MediatR](https://github.com/amar-n67/learn-MediatR) | Mixed | Simple, unambitious mediator implementation in .NET |
+| Repository | Type | Main language | Description |
+| :--- | :--- | :--- | :--- |
+| [amar-n67](https://github.com/amar-n67/amar-n67) | Profile | Not reported | — |
+| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | Original | PLpgSQL | HospitalFlow is an intelligent hospital operations management system built with ASP.NET Core and PostgreSQL, featuring patient management, doctor appointments, hospital networks, billing, pharmacy inventory, admission and discharge, staff attendance, leave management, role-based access control, payment tracking, and activity logging. |
+| [learn-abp](https://github.com/amar-n67/learn-abp) | Fork | Not reported | Open-source web application framework for ASP.NET Core! Offers an opinionated architecture to build enterprise software solutions with best practices on top of the .NET. Provides the fundamental infrastructure, cross-cutting-concern implementations, startup templates, application modules, UI themes, tooling and documentation. |
+| [learn-aspire](https://github.com/amar-n67/learn-aspire) | Fork | Not reported | Aspire is the tool for code-first, extensible, observable dev and deploy. |
+| [learn-aspnetcore](https://github.com/amar-n67/learn-aspnetcore) | Fork | Not reported | ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux. |
+| [learn-AspNetCore.Docs](https://github.com/amar-n67/learn-AspNetCore.Docs) | Fork | Not reported | Documentation for ASP.NET Core |
+| [learn-CleanArchitecture-ardalis](https://github.com/amar-n67/learn-CleanArchitecture-ardalis) | Fork | Not reported | Clean Architecture Solution Template: A proven Clean Architecture Template for ASP.NET Core 10 |
+| [learn-CleanArchitecture-jasontaylordev](https://github.com/amar-n67/learn-CleanArchitecture-jasontaylordev) | Fork | Not reported | Clean Architecture Solution Template for ASP.NET Core |
+| [learn-dotnet-starter-kit](https://github.com/amar-n67/learn-dotnet-starter-kit) | Fork | Not reported | Production Grade Cloud-Ready .NET 10 Starter Kit (Web API + React Client) with Multitenancy Support, and Clean/Modular Architecture that saves roughly 200+ Development Hours! All Batteries Included. |
+| [learn-EntityFramework.Docs](https://github.com/amar-n67/learn-EntityFramework.Docs) | Fork | Not reported | Documentation for Entity Framework Core and Entity Framework 6 |
+| [learn-eShop](https://github.com/amar-n67/learn-eShop) | Fork | Not reported | A reference .NET application implementing an eCommerce site |
+| [learn-MediatR](https://github.com/amar-n67/learn-MediatR) | Fork | Not reported | Simple, unambitious mediator implementation in .NET |
+| [showTime](https://github.com/amar-n67/showTime) | Original | HTML | — |
 
-Forks are copies of upstream projects for study; original authors retain credit. Fork code is not automatically executed.
+This directory includes the profile repository and all owned public forks and originals. Private repositories are not exposed. Forks retain upstream authorship; upstream commit history is excluded from original-project activity totals.
 
-</details>
 <!-- ACTIVITY:END -->
 
 
