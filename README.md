@@ -59,6 +59,15 @@ My current focus is modern .NET full stack development, web APIs, database desig
 | **[HospitalFlow](https://github.com/amar-n67/HospitalFlow)** | Hospital operations management system with multi-hospital workflows, patient management, role-based access and secure authentication. Built with ASP.NET Core and PostgreSQL. |
 | **[AmarShowsBook (ShowTime)](https://github.com/amar-n67/-AmarShowsBook)** | Web application for entertainment and show ticket booking, built using C# and ASP.NET Core MVC. |
 
+## Project languages
+
+| Project | Languages and source technologies |
+| --- | --- |
+| HospitalFlow | C#, JavaScript, SQL, HTML, CSS; Python for database tooling and automated tests (37 Python files) |
+| AmarShowsBook | C#, Razor (CSHTML), JavaScript, CSS, SQL |
+
+C# / .NET is my primary development stack. Python is used for supporting automation and testing, not as my primary application language.
+
 ## Currently learning
 
 ![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular)
@@ -70,9 +79,10 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=amar-n67&amp;show_icons=true&amp;theme=github_dark&amp;hide_border=true" alt="GitHub statistics" />
+<a href="https://github.com/amar-n67/HospitalFlow/commits/HospitalFlow-Development"><img src="https://img.shields.io/badge/HospitalFlow-7%20commits-2563EB?style=for-the-badge" alt="HospitalFlow default branch commits" /></a>
+<a href="https://github.com/amar-n67/-AmarShowsBook/commits/initial-work"><img src="https://img.shields.io/badge/AmarShowsBook-149%20commits-2563EB?style=for-the-badge" alt="AmarShowsBook default branch commits" /></a>
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=amar-n67&amp;layout=compact&amp;theme=github_dark&amp;hide_border=true" alt="Repository language statistics" />
+**156 combined default-branch commits** (snapshot: 29 November 2026; excludes other branches and is not a personal authored-commit total).
 
 [View my contribution activity](https://github.com/amar-n67#js-contribution-activity)
 
