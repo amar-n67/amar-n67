@@ -69,20 +69,22 @@ def collect(metadata):
 
 def render(rows, pulled_at=None, learning_repos=(), repositories=()):
     pulled_at = pulled_at or datetime.now(timezone.utc)
-    utc_time = pulled_at.astimezone(timezone.utc).strftime('%d %B %Y, %H:%M:%S UTC')
     local_time = pulled_at.astimezone(ZoneInfo('Asia/Kolkata')).strftime('%d %B %Y, %H:%M:%S IST')
     union = set().union(*(row[1] for row in rows))
     denominator = sum(len(row[1]) for row in rows)
-    lines = [START, "", f"**Last successfully pulled:** {local_time} ({utc_time})", "", f"**{len(repositories)} public repositories · {len(union):,} unique commits · {sum(r[2] for r in rows)} branches · {len(rows)} original projects · {len(learning_repos)} learning forks**",
-             "", "| Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |",
+    lines = [START, "", f"**Last successfully pulled:** {local_time}", "", f"**{len(repositories)} public repositories · {len(union):,} unique commits · {sum(r[2] for r in rows)} branches · {len(rows)} original projects · {len(learning_repos)} learning forks**",
+             "", "| Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (IST) |",
              "| :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |"]
     for repo, shas, branches, latest, tags, releases, issues, pulls in rows:
+        latest_ist = (datetime.fromisoformat(latest.replace("Z", "+00:00"))
+                      .astimezone(ZoneInfo("Asia/Kolkata"))
+                      .strftime("%d %B %Y, %H:%M:%S IST")) if latest else "—"
         share = len(shas) / denominator if denominator else 0
         filled = round(share * 20)
         bar = "█" * filled + "░" * (20 - filled)
-        lines.append(f"| [{repo}](https://github.com/amar-n67/{repo}) | {len(shas):,} | {branches} | `{bar}` {share:.1%} | {tags} | {releases} | {issues} | {pulls} | {latest or '—'} |")
+        lines.append(f"| [{repo}](https://github.com/amar-n67/{repo}) | {len(shas):,} | {branches} | `{bar}` {share:.1%} | {tags} | {releases} | {issues} | {pulls} | {latest_ist} |")
     lines += ["", "Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. All public repositories, including forks, appear in the visible directory below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
-              "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. Latest commit dates are source commit dates.",
+              "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. All displayed dates and times use IST (Asia/Kolkata, UTC+05:30). Latest commit dates are source commit dates.",
               "", "[View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)", "", END]
     directory = ["", "<details>", f"<summary><strong>📂 Show / hide all public repositories ({len(repositories)})</strong></summary>", ""]
     def repository_table(items):
