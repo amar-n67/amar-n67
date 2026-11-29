@@ -109,12 +109,12 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**380 unique commits · 9 branches · 2 projects**
+**388 unique commits · 9 branches · 2 projects**
 
 | Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
-| [showTime](https://github.com/amar-n67/showTime) | 373 | 8 | `████████████████████` 98.2% | 1 | 1 | 0 | 1 | 2026-09-13T18:13:50Z |
-| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 7 | 1 | `░░░░░░░░░░░░░░░░░░░░` 1.8% | 0 | 0 | 0 | 0 | 2026-10-21T14:51:17Z |
+| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 8 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.1% | 0 | 0 | 0 | 0 | 2026-11-29T15:49:07Z |
+| [showTime](https://github.com/amar-n67/showTime) | 380 | 8 | `████████████████████` 97.9% | 1 | 1 | 0 | 1 | 2026-11-29T15:48:19Z |
 
 All owned public repositories (including forks and archives), discovered automatically; all authors and all current branches. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
