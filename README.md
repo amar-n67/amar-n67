@@ -107,21 +107,22 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 ## 📊 GitHub activity
 
-<div align="center">
+<!-- ACTIVITY:START -->
 
-<img src="./assets/repository-activity.svg" width="100%" alt="Repository activity: 380 unique commits, 9 branches, 2 projects; AmarShowsBook 373 and HospitalFlow 7" />
+**380 unique commits · 9 branches · 2 projects**
 
-[AmarShowsBook branches](https://github.com/amar-n67/-AmarShowsBook/branches) · [HospitalFlow branches](https://github.com/amar-n67/HospitalFlow/branches)
+| Project | Unique commits | Branches | Commit share | Latest commit (UTC) |
+| :--- | ---: | ---: | :--- | :--- |
+| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 7 | 1 | `░░░░░░░░░░░░░░░░░░░░` 1.8% | 2026-10-21T14:51:17Z |
+| [-AmarShowsBook](https://github.com/amar-n67/-AmarShowsBook) | 373 | 8 | `████████████████████` 98.2% | 2026-09-13T18:13:50Z |
 
-</div>
+All authors; all current branches. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
-### Contribution timeline
-
-[![GitHub contribution activity graph](https://github-readme-activity-graph.vercel.app/graph?username=amar-n67&bg_color=111827&color=c7d2fe&line=818cf8&point=38bdf8&area=true&hide_border=true)](https://github.com/amar-n67#js-contribution-activity)
+Polled every 30 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). Latest commit dates are source commit dates, not polling times.
 
 [View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)
 
-<sub>Repository dashboard: verified snapshot, 29 November 2026; includes all authors and deduplicates commits within each repository across accessible branches. The contribution timeline is a separate third-party view of personal GitHub activity and may omit private or non-default-branch contributions.</sub>
+<!-- ACTIVITY:END -->
 
 
 ---
@@ -135,3 +136,4 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 </div>
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:512BD4,100:0D1117&amp;height=100&amp;section=footer" alt="" />
+

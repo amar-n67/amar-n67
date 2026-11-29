@@ -1,0 +1,36 @@
+# Activity updater
+
+The README activity section is plain Markdown. Only content between
+ACTIVITY:START and ACTIVITY:END is regenerated. No image service is involved.
+
+The workflow polls at minutes 17 and 47 every hour, supports Run workflow,
+and runs when its implementation changes on main. The first push run must
+succeed before treating the automation as operational. View its logs in Actions.
+GitHub may delay or drop scheduled jobs; public repository schedules can be
+disabled after 60 days without repository activity. Re-enable in Actions if needed.
+
+All three repositories were public when configured. The built-in GITHUB_TOKEN
+has contents:write for this profile repository; public source API reads need no
+additional secret. The script uses that token for authenticated rate limits.
+If a source becomes private, the script fails without replacing the last good
+section. It intentionally refuses to publish private repository activity.
+Branch protection or repository Actions restrictions may require configuration;
+the updater never force-pushes.
+
+Counts include every author and every commit reachable from current branch tips.
+Both branch and commit endpoints are paginated (100 per page, through exhaustion).
+SHAs are deduplicated within repositories and across repositories for the headline.
+Deleted/unreachable branches are excluded. Branch tips are captured before traversal;
+concurrent pushes appear on the next poll. Dates use commit committer timestamps.
+Unchanged data makes no commit.
+
+Immediate cross-repository updates are not configured. A normal source push does
+not trigger this profile workflow; expect up to 30 minutes plus scheduling delay.
+Secure optional setup would use a short-lived GitHub App installation token,
+or an expiring fine-grained PAT scoped only to amar-n67/amar-n67 with Contents:
+write (required by repository_dispatch). Store it as an Actions secret in each
+source repository, never in a file. Add a trusted push workflow there to POST
+the fixed event_type "source-activity" to this profile's dispatches endpoint,
+and add repository_dispatch types: [source-activity] here. Do not execute payload
+content or expose the secret to pull-request jobs. No credential is provisioned
+or assumed by this implementation.
