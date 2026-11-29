@@ -74,16 +74,16 @@ Multi-hospital workflows, patient management, secure authentication and role-bas
 </td>
 <td width="50%" valign="top">
 
-### 🎟️ AmarShowsBook · ShowTime
+### 🎟️ showTime
 
-[![ShowTime](https://img.shields.io/badge/Entertainment-Ticketing-7C3AED?style=for-the-badge)](https://github.com/amar-n67/-AmarShowsBook)
+[![ShowTime](https://img.shields.io/badge/Entertainment-Ticketing-7C3AED?style=for-the-badge)](https://github.com/amar-n67/showTime)
 
 Web application for entertainment and show ticket booking.
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square)
 ![ASP.NET MVC](https://img.shields.io/badge/ASP.NET_Core_MVC-2563EB?style=flat-square)
 
-[Explore repository →](https://github.com/amar-n67/-AmarShowsBook)
+[Explore repository →](https://github.com/amar-n67/showTime)
 
 </td>
 </tr>
@@ -94,7 +94,7 @@ Web application for entertainment and show ticket booking.
 | Project | Languages and source technologies |
 | --- | --- |
 | HospitalFlow | C#, JavaScript, SQL, HTML, CSS; Python for database tooling and automated tests (37 Python files) |
-| AmarShowsBook | C#, Razor (CSHTML), JavaScript, CSS, SQL |
+| showTime | C#, Razor (CSHTML), JavaScript, CSS, SQL |
 
 C# / .NET is my primary development stack. Python is used for supporting automation and testing, not as my primary application language.
 
@@ -113,7 +113,7 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 | Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
-| [-AmarShowsBook](https://github.com/amar-n67/-AmarShowsBook) | 373 | 8 | `████████████████████` 98.2% | 1 | 1 | 0 | 1 | 2026-09-13T18:13:50Z |
+| [showTime](https://github.com/amar-n67/showTime) | 373 | 8 | `████████████████████` 98.2% | 1 | 1 | 0 | 1 | 2026-09-13T18:13:50Z |
 | [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 7 | 1 | `░░░░░░░░░░░░░░░░░░░░` 1.8% | 0 | 0 | 0 | 0 | 2026-10-21T14:51:17Z |
 
 All owned public repositories (including forks and archives), discovered automatically; all authors and all current branches. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.

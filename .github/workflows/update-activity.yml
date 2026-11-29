@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'README.md'
       - '.github/scripts/update_activity.py'
       - '.github/workflows/update-activity.yml'
 
