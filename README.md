@@ -109,9 +109,9 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**Last successfully pulled:** 29 November 2026, 22:07:14 IST (29 November 2026, 16:37:14 UTC)
+**Last successfully pulled:** 29 November 2026, 22:13:02 IST (29 November 2026, 16:43:02 UTC)
 
-**397 unique commits · 2 branches · 2 original projects · 0 learning forks**
+**397 unique commits · 2 branches · 2 original projects · 10 learning forks**
 
 | Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
@@ -124,6 +124,26 @@ Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / vi
 
 [View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)
 
+
+<details>
+<summary>Learning library — 10 public forks</summary>
+
+| Learning repository | Main language | Description |
+| :--- | :--- | :--- |
+| [learn-abp](https://github.com/amar-n67/learn-abp) | Mixed | Open-source web application framework for ASP.NET Core! Offers an opinionated architecture to build enterprise software solutions with best practices on top of the .NET. Provides the fundamental infrastructure, cross-cutting-concern implementations, startup templates, application modules, UI themes, tooling and documentation. |
+| [learn-aspire](https://github.com/amar-n67/learn-aspire) | Mixed | Aspire is the tool for code-first, extensible, observable dev and deploy. |
+| [learn-aspnetcore](https://github.com/amar-n67/learn-aspnetcore) | Mixed | ASP.NET Core is a cross-platform .NET framework for building modern cloud-based web applications on Windows, Mac, or Linux. |
+| [learn-AspNetCore.Docs](https://github.com/amar-n67/learn-AspNetCore.Docs) | Mixed | Documentation for ASP.NET Core |
+| [learn-CleanArchitecture-ardalis](https://github.com/amar-n67/learn-CleanArchitecture-ardalis) | Mixed | Clean Architecture Solution Template: A proven Clean Architecture Template for ASP.NET Core 10 |
+| [learn-CleanArchitecture-jasontaylordev](https://github.com/amar-n67/learn-CleanArchitecture-jasontaylordev) | Mixed | Clean Architecture Solution Template for ASP.NET Core |
+| [learn-dotnet-starter-kit](https://github.com/amar-n67/learn-dotnet-starter-kit) | Mixed | Production Grade Cloud-Ready .NET 10 Starter Kit (Web API + React Client) with Multitenancy Support, and Clean/Modular Architecture that saves roughly 200+ Development Hours! All Batteries Included. |
+| [learn-EntityFramework.Docs](https://github.com/amar-n67/learn-EntityFramework.Docs) | Mixed | Documentation for Entity Framework Core and Entity Framework 6 |
+| [learn-eShop](https://github.com/amar-n67/learn-eShop) | Mixed | A reference .NET application implementing an eCommerce site |
+| [learn-MediatR](https://github.com/amar-n67/learn-MediatR) | Mixed | Simple, unambitious mediator implementation in .NET |
+
+Forks are copies of upstream projects for study; original authors retain credit. Fork code is not automatically executed.
+
+</details>
 <!-- ACTIVITY:END -->
 
 
