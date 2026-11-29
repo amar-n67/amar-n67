@@ -109,16 +109,18 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**388 unique commits · 9 branches · 2 projects**
+**Last successfully pulled:** 29 November 2026, 21:54:48 IST (29 November 2026, 16:24:48 UTC)
+
+**397 unique commits · 2 branches · 2 projects**
 
 | Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
-| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 8 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.1% | 0 | 0 | 0 | 0 | 2026-11-29T15:49:07Z |
-| [showTime](https://github.com/amar-n67/showTime) | 380 | 8 | `████████████████████` 97.9% | 1 | 1 | 0 | 1 | 2026-11-29T15:48:19Z |
+| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 8 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.0% | 0 | 0 | 0 | 0 | 2026-11-29T15:49:07Z |
+| [showTime](https://github.com/amar-n67/showTime) | 389 | 1 | `████████████████████` 98.0% | 1 | 1 | 0 | 0 | 2026-11-29T16:02:04Z |
 
 All owned public repositories (including forks and archives), discovered automatically; all authors and all current branches. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
-Polled every 30 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). Latest commit dates are source commit dates, not polling times.
+Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. Latest commit dates are source commit dates.
 
 [View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)
 
