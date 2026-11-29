@@ -111,12 +111,12 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 **380 unique commits · 9 branches · 2 projects**
 
-| Project | Unique commits | Branches | Commit share | Latest commit (UTC) |
-| :--- | ---: | ---: | :--- | :--- |
-| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 7 | 1 | `░░░░░░░░░░░░░░░░░░░░` 1.8% | 2026-10-21T14:51:17Z |
-| [-AmarShowsBook](https://github.com/amar-n67/-AmarShowsBook) | 373 | 8 | `████████████████████` 98.2% | 2026-09-13T18:13:50Z |
+| Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |
+| :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
+| [-AmarShowsBook](https://github.com/amar-n67/-AmarShowsBook) | 373 | 8 | `████████████████████` 98.2% | 1 | 1 | 0 | 1 | 2026-09-13T18:13:50Z |
+| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 7 | 1 | `░░░░░░░░░░░░░░░░░░░░` 1.8% | 0 | 0 | 0 | 0 | 2026-10-21T14:51:17Z |
 
-All authors; all current branches. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
+All owned public repositories (including forks and archives), discovered automatically; all authors and all current branches. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
 Polled every 30 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). Latest commit dates are source commit dates, not polling times.
 

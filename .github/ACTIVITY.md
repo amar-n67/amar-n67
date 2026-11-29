@@ -34,3 +34,16 @@ the fixed event_type "source-activity" to this profile's dispatches endpoint,
 and add repository_dispatch types: [source-activity] here. Do not execute payload
 content or expose the secret to pull-request jobs. No credential is provisioned
 or assumed by this implementation.
+
+## Automatic discovery
+
+Every poll paginates GET /users/amar-n67/repos (type=owner), including all owned
+public repositories, forks and archives. Newly created repositories, branches,
+commits, tags, published releases, open issues and open pull requests are reflected
+in the next successful poll. Renamed or deleted repositories are reconciled too.
+The profile repository itself is excluded to avoid self-generated commit loops.
+Empty repositories are listed with zero commits. Private repositories are excluded
+without publishing their names or activity. This is a current-state dashboard,
+not an audit feed for every GitHub event (such as comments or discussions).
+Every collection is paginated. API failures retain the previous complete README.
+No additional token is needed for public repository discovery.
