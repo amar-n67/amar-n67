@@ -1,7 +1,7 @@
 name: Update GitHub activity
 on:
   schedule:
-    - cron: '7,17,27,37,47,57 * * * *'
+    - cron: '5,15,25,35,45,55 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -36,4 +36,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           git commit -m "docs: refresh repository activity"
+          git pull --rebase origin main
           git push origin HEAD:main
