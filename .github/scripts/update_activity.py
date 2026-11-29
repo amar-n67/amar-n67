@@ -93,7 +93,8 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
             language = html.escape(repo.get("language") or "Not reported")
             table.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {description} |")
         return table
-    directory += repository_table([r for r in repositories if not r.get("fork", False)])
+    directory += repository_table(repositories)
+    directory += ["", "</details>", ""]
     forks = [r for r in repositories if r.get("fork", False)]
     if forks:
         directory += ["", "<details>", f"<summary><strong>📚 Show / hide all forked repositories ({len(forks)})</strong></summary>", "",
@@ -101,7 +102,6 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
         directory += repository_table(forks)
         directory += ["", "</details>", ""]
     directory += ["", "This directory includes the profile repository and all owned public forks and originals. Private repositories are not exposed. Forks retain upstream authorship; upstream commit history is excluded from original-project activity totals.", ""]
-    directory += ["</details>", ""]
     lines[-1:-1] = directory
     return "\n".join(lines)
 
