@@ -84,14 +84,22 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
     lines += ["", "Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. All public repositories, including forks, appear in the visible directory below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
               "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. Latest commit dates are source commit dates.",
               "", "[View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)", "", END]
-    directory = ["", f"### All public repositories — {len(repositories)}", "",
-                 "| Repository | Type | Main language | Description |",
-                 "| :--- | :--- | :--- | :--- |"]
-    for repo in sorted(repositories, key=lambda r: r["name"].lower()):
-        kind = "Fork" if repo.get("fork", False) else ("Profile" if repo["name"].lower() == OWNER.lower() else "Original")
-        description = html.escape(repo.get("description") or "—").replace("|", "&#124;").replace("\n", " ")
-        language = html.escape(repo.get("language") or "Not reported")
-        directory.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {description} |")
+    directory = ["", f"### All public repositories — {len(repositories)}", ""]
+    def repository_table(items):
+        table = ["| Repository | Type | Main language | Description |", "| :--- | :--- | :--- | :--- |"]
+        for repo in sorted(items, key=lambda r: r["name"].lower()):
+            kind = "Fork" if repo.get("fork", False) else ("Profile" if repo["name"].lower() == OWNER.lower() else "Original")
+            description = html.escape(repo.get("description") or "—").replace("|", "&#124;").replace("\n", " ")
+            language = html.escape(repo.get("language") or "Not reported")
+            table.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {description} |")
+        return table
+    directory += repository_table([r for r in repositories if not r.get("fork", False)])
+    forks = [r for r in repositories if r.get("fork", False)]
+    if forks:
+        directory += ["", "<details>", f"<summary><strong>📚 Show / hide all forked repositories ({len(forks)})</strong></summary>", "",
+                      "Click the highlighted heading again to collapse this list.", ""]
+        directory += repository_table(forks)
+        directory += ["", "</details>", ""]
     directory += ["", "This directory includes the profile repository and all owned public forks and originals. Private repositories are not exposed. Forks retain upstream authorship; upstream commit history is excluded from original-project activity totals.", ""]
     lines[-1:-1] = directory
     return "\n".join(lines)
