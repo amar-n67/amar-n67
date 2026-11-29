@@ -1,6 +1,8 @@
 """Render public repository activity; fail before writing on any API failure."""
 import json
 import os
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -64,10 +66,13 @@ def collect(metadata):
     return repo, shas, len(branches), latest, tags, releases, issues, pulls
 
 
-def render(rows):
+def render(rows, pulled_at=None):
+    pulled_at = pulled_at or datetime.now(timezone.utc)
+    utc_time = pulled_at.astimezone(timezone.utc).strftime('%d %B %Y, %H:%M:%S UTC')
+    local_time = pulled_at.astimezone(ZoneInfo('Asia/Kolkata')).strftime('%d %B %Y, %H:%M:%S IST')
     union = set().union(*(row[1] for row in rows))
     denominator = sum(len(row[1]) for row in rows)
-    lines = [START, "", f"**{len(union):,} unique commits · {sum(r[2] for r in rows)} branches · {len(rows)} projects**",
+    lines = [START, "", f"**Last successfully pulled:** {local_time} ({utc_time})", "", f"**{len(union):,} unique commits · {sum(r[2] for r in rows)} branches · {len(rows)} projects**",
              "", "| Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |",
              "| :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |"]
     for repo, shas, branches, latest, tags, releases, issues, pulls in rows:
@@ -76,7 +81,7 @@ def render(rows):
         bar = "█" * filled + "░" * (20 - filled)
         lines.append(f"| [{repo}](https://github.com/amar-n67/{repo}) | {len(shas):,} | {branches} | `{bar}` {share:.1%} | {tags} | {releases} | {issues} | {pulls} | {latest or '—'} |")
     lines += ["", "All owned public repositories (including forks and archives), discovered automatically; all authors and all current branches. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
-              "", "Polled every 30 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). Latest commit dates are source commit dates, not polling times.",
+              "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. Latest commit dates are source commit dates.",
               "", "[View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)", "", END]
     return "\n".join(lines)
 

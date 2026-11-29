@@ -3,7 +3,7 @@
 The README activity section is plain Markdown. Only content between
 ACTIVITY:START and ACTIVITY:END is regenerated. No image service is involved.
 
-The workflow polls at minutes 17 and 47 every hour, supports Run workflow,
+The workflow polls at minutes 7, 17, 27, 37, 47 and 57 every hour, supports Run workflow,
 and runs when its implementation changes on main. The first push run must
 succeed before treating the automation as operational. View its logs in Actions.
 GitHub may delay or drop scheduled jobs; public repository schedules can be
@@ -22,10 +22,10 @@ Both branch and commit endpoints are paginated (100 per page, through exhaustion
 SHAs are deduplicated within repositories and across repositories for the headline.
 Deleted/unreachable branches are excluded. Branch tips are captured before traversal;
 concurrent pushes appear on the next poll. Dates use commit committer timestamps.
-Unchanged data makes no commit.
+Each successful complete poll updates the last-pulled timestamp (IST and UTC), so a timestamp refresh is committed even when counts are unchanged.
 
 Immediate cross-repository updates are not configured. A normal source push does
-not trigger this profile workflow; expect up to 30 minutes plus scheduling delay.
+not trigger this profile workflow; expect up to 10 minutes plus scheduling delay.
 Secure optional setup would use a short-lived GitHub App installation token,
 or an expiring fine-grained PAT scoped only to amar-n67/amar-n67 with Contents:
 write (required by repository_dispatch). Store it as an Actions secret in each
