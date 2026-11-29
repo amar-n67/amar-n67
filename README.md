@@ -109,16 +109,16 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**Last successfully pulled:** 29 November 2026, 21:54:48 IST (29 November 2026, 16:24:48 UTC)
+**Last successfully pulled:** 29 November 2026, 22:07:14 IST (29 November 2026, 16:37:14 UTC)
 
-**397 unique commits · 2 branches · 2 projects**
+**397 unique commits · 2 branches · 2 original projects · 0 learning forks**
 
 | Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
 | [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 8 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.0% | 0 | 0 | 0 | 0 | 2026-11-29T15:49:07Z |
 | [showTime](https://github.com/amar-n67/showTime) | 389 | 1 | `████████████████████` 98.0% | 1 | 1 | 0 | 0 | 2026-11-29T16:02:04Z |
 
-All owned public repositories (including forks and archives), discovered automatically; all authors and all current branches. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
+Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. Public forks are listed separately below for learning; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
 Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. Latest commit dates are source commit dates.
 
