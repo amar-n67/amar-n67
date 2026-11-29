@@ -39,7 +39,7 @@ def discover():
     # List the owner's public repositories directly, without search indexing delay.
     return sorted((r for r in pages(f"users/{OWNER}/repos", type="owner", sort="full_name")
                    if not r["private"] and r["owner"]["login"].lower() == OWNER.lower()
-                   and r["name"].lower() != OWNER.lower()), key=lambda r: r["name"].lower())
+                   ), key=lambda r: r["name"].lower())
 
 
 def collect(metadata):
@@ -67,7 +67,7 @@ def collect(metadata):
     return repo, shas, len(branches), latest, tags, releases, issues, pulls
 
 
-def render(rows, pulled_at=None, learning_repos=()):
+def render(rows, pulled_at=None, learning_repos=(), repositories=()):
     pulled_at = pulled_at or datetime.now(timezone.utc)
     utc_time = pulled_at.astimezone(timezone.utc).strftime('%d %B %Y, %H:%M:%S UTC')
     local_time = pulled_at.astimezone(ZoneInfo('Asia/Kolkata')).strftime('%d %B %Y, %H:%M:%S IST')
@@ -81,18 +81,19 @@ def render(rows, pulled_at=None, learning_repos=()):
         filled = round(share * 20)
         bar = "█" * filled + "░" * (20 - filled)
         lines.append(f"| [{repo}](https://github.com/amar-n67/{repo}) | {len(shas):,} | {branches} | `{bar}` {share:.1%} | {tags} | {releases} | {issues} | {pulls} | {latest or '—'} |")
-    lines += ["", "Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. Public forks are listed separately below for learning; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
+    lines += ["", "Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. All public repositories, including forks, appear in the visible directory below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
               "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. Latest commit dates are source commit dates.",
               "", "[View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)", "", END]
-    if learning_repos:
-        library = ["", "<details>", f"<summary>Learning library — {len(learning_repos)} public forks</summary>", "",
-                   "| Learning repository | Main language | Description |", "| :--- | :--- | :--- |"]
-        for repo in sorted(learning_repos, key=lambda r: r["name"].lower()):
-            description = html.escape(repo.get("description") or "Learning reference").replace("|", "&#124;").replace("\n", " ")
-            language = repo.get("language") or "Mixed"
-            library.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {language} | {description} |")
-        library += ["", "Forks are copies of upstream projects for study; original authors retain credit. Fork code is not automatically executed.", "", "</details>"]
-        lines[-1:-1] = library
+    directory = ["", f"### All public repositories — {len(repositories)}", "",
+                 "| Repository | Type | Main language | Description |",
+                 "| :--- | :--- | :--- | :--- |"]
+    for repo in sorted(repositories, key=lambda r: r["name"].lower()):
+        kind = "Fork" if repo.get("fork", False) else ("Profile" if repo["name"].lower() == OWNER.lower() else "Original")
+        description = html.escape(repo.get("description") or "—").replace("|", "&#124;").replace("\n", " ")
+        language = html.escape(repo.get("language") or "Not reported")
+        directory.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {description} |")
+    directory += ["", "This directory includes the profile repository and all owned public forks and originals. Private repositories are not exposed. Forks retain upstream authorship; upstream commit history is excluded from original-project activity totals.", ""]
+    lines[-1:-1] = directory
     return "\n".join(lines)
 
 
@@ -108,9 +109,9 @@ if __name__ == "__main__":
     readme = Path("README.md")
     original = readme.read_text()
     repositories = discover()
-    originals = [repo for repo in repositories if not repo.get("fork", False)]
+    originals = [repo for repo in repositories if not repo.get("fork", False) and repo["name"].lower() != OWNER.lower()]
     learning = [repo for repo in repositories if repo.get("fork", False)]
-    updated = replace(original, render([collect(repo) for repo in originals], learning_repos=learning))
+    updated = replace(original, render([collect(repo) for repo in originals], learning_repos=learning, repositories=repositories))
     if updated != original:
         readme.write_text(updated)
 
