@@ -109,7 +109,7 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**Last successfully pulled:** 29 November 2026, 22:26:01 IST (29 November 2026, 16:56:01 UTC)
+**Last successfully pulled:** 29 November 2026, 22:27:38 IST (29 November 2026, 16:57:38 UTC)
 
 **13 public repositories · 397 unique commits · 2 branches · 2 original projects · 10 learning forks**
 
@@ -125,7 +125,8 @@ Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / vi
 [View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)
 
 
-### All public repositories — 13
+<details>
+<summary><strong>📂 Show / hide all public repositories (13)</strong></summary>
 
 | Repository | Type | Main language | Description |
 | :--- | :--- | :--- | :--- |
@@ -155,6 +156,8 @@ Click the highlighted heading again to collapse this list.
 
 
 This directory includes the profile repository and all owned public forks and originals. Private repositories are not exposed. Forks retain upstream authorship; upstream commit history is excluded from original-project activity totals.
+
+</details>
 
 <!-- ACTIVITY:END -->
 
