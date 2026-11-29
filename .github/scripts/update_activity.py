@@ -73,7 +73,7 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
     local_time = pulled_at.astimezone(ZoneInfo('Asia/Kolkata')).strftime('%d %B %Y, %H:%M:%S IST')
     union = set().union(*(row[1] for row in rows))
     denominator = sum(len(row[1]) for row in rows)
-    lines = [START, "", f"**Last successfully pulled:** {local_time} ({utc_time})", "", f"**{len(union):,} unique commits · {sum(r[2] for r in rows)} branches · {len(rows)} original projects · {len(learning_repos)} learning forks**",
+    lines = [START, "", f"**Last successfully pulled:** {local_time} ({utc_time})", "", f"**{len(repositories)} public repositories · {len(union):,} unique commits · {sum(r[2] for r in rows)} branches · {len(rows)} original projects · {len(learning_repos)} learning forks**",
              "", "| Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (UTC) |",
              "| :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |"]
     for repo, shas, branches, latest, tags, releases, issues, pulls in rows:
