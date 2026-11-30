@@ -83,10 +83,11 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
         filled = round(share * 20)
         bar = "█" * filled + "░" * (20 - filled)
         lines.append(f"| [{repo}](https://github.com/amar-n67/{repo}) | {len(shas):,} | {branches} | `{bar}` {share:.1%} | {tags} | {releases} | {issues} | {pulls} | {latest_ist} |")
-    lines += ["", "Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. All public repositories, including forks, appear in the visible directory below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
+    lines += ["", "Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. Your own projects and forked repositories appear in separate dropdowns below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
               "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. All displayed dates and times use IST (Asia/Kolkata, UTC+05:30). Latest commit dates are source commit dates.",
               "", "[View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)", "", END]
-    directory = ["", "<details>", f"<summary><strong>📂 Show / hide all public repositories ({len(repositories)})</strong></summary>", ""]
+    own_projects = [repo for repo in repositories if not repo.get("fork", False) and repo["name"].lower() != OWNER.lower()]
+    directory = ["", "<details>", f"<summary><strong>📂 Show / hide my projects ({len(own_projects)})</strong></summary>", ""]
     def repository_table(items):
         table = ["| Repository | Type | Main language | Description |", "| :--- | :--- | :--- | :--- |"]
         for repo in sorted(items, key=lambda r: r["name"].lower()):
@@ -95,7 +96,7 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
             language = html.escape(repo.get("language") or "Not reported")
             table.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {description} |")
         return table
-    directory += repository_table(repositories)
+    directory += repository_table(own_projects)
     directory += ["", "</details>", ""]
     forks = [r for r in repositories if r.get("fork", False)]
     if forks:
@@ -103,7 +104,7 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
                       "Click the highlighted heading again to collapse this list.", ""]
         directory += repository_table(forks)
         directory += ["", "</details>", ""]
-    directory += ["", "This directory includes the profile repository and all owned public forks and originals. Private repositories are not exposed. Forks retain upstream authorship; upstream commit history is excluded from original-project activity totals.", ""]
+    directory += ["", "The first dropdown lists original projects only, excluding forks and the profile repository. The second dropdown lists forks. Private repositories are not exposed. Forks retain upstream authorship; upstream commit history is excluded from original-project activity totals.", ""]
     lines[-1:-1] = directory
     return "\n".join(lines)
 
