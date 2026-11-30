@@ -93,7 +93,7 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
         for repo in sorted(items, key=lambda r: r["name"].lower()):
             kind = "Fork" if repo.get("fork", False) else ("Profile" if repo["name"].lower() == OWNER.lower() else "Original")
             description = html.escape(repo.get("description") or "—").replace("|", "&#124;").replace("\n", " ")
-            project_stacks = {"showtime": "C# · ASP.NET Core MVC · Razor · PostgreSQL · JavaScript · CSS"}
+            project_stacks = {"showtime": "C# · ASP.NET Core MVC · Razor · PostgreSQL · JavaScript · CSS", "hospitalflow": "C# · ASP.NET Core 10 · PostgreSQL (PL/pgSQL) · JavaScript · HTML · CSS"}
             language = html.escape(project_stacks.get(repo["name"].lower(), repo.get("language") or "Not reported"))
             table.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {description} |")
         return table
