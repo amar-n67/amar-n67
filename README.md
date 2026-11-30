@@ -109,7 +109,7 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**Last successfully pulled:** 30 November 2026, 20:02:00 IST
+**Last successfully pulled:** 30 November 2026, 20:05:21 IST
 
 **23 public repositories · 398 unique commits · 2 branches · 2 original projects · 20 learning forks**
 
@@ -128,10 +128,10 @@ Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / vi
 <details>
 <summary><strong>📂 Show / hide my projects (2)</strong></summary>
 
-| Repository | Type | Main language | Description |
+| Repository | Type | Languages / stack | Description |
 | :--- | :--- | :--- | :--- |
 | [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | Original | PLpgSQL | HospitalFlow is an intelligent hospital operations management system built with ASP.NET Core and PostgreSQL, featuring patient management, doctor appointments, hospital networks, billing, pharmacy inventory, admission and discharge, staff attendance, leave management, role-based access control, payment tracking, and activity logging. |
-| [showTime](https://github.com/amar-n67/showTime) | Original | HTML | — |
+| [showTime](https://github.com/amar-n67/showTime) | Original | C# · ASP.NET Core MVC · Razor · PostgreSQL · JavaScript · CSS | ASP.NET Core MVC ticket-booking application built with C# and PostgreSQL, featuring seat selection, bookings, payment workflows, QR tickets, refunds, and role-based administration. |
 
 </details>
 
@@ -141,7 +141,7 @@ Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / vi
 
 Click the highlighted heading again to collapse this list.
 
-| Repository | Type | Main language | Description |
+| Repository | Type | Languages / stack | Description |
 | :--- | :--- | :--- | :--- |
 | [learn-abp](https://github.com/amar-n67/learn-abp) | Fork | Not reported | Open-source web application framework for ASP.NET Core! Offers an opinionated architecture to build enterprise software solutions with best practices on top of the .NET. Provides the fundamental infrastructure, cross-cutting-concern implementations, startup templates, application modules, UI themes, tooling and documentation. |
 | [learn-angular](https://github.com/amar-n67/learn-angular) | Fork | Not reported | Deliver web apps with confidence 🚀 |
