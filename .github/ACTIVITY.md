@@ -1,53 +1,33 @@
-# Activity updater
+# GitHub-only profile activity updater
 
-The README activity section is plain Markdown. Only content between
-ACTIVITY:START and ACTIVITY:END is regenerated. No image service is involved.
+Everything required to run this updater is committed in amar-n67/amar-n67:
+- .github/scripts/update_activity.py fetches live public GitHub API data.
+- .github/scripts/test_update_activity.py verifies discovery, pagination, branch counting, SHA deduplication, IST dates, source links and independent dropdowns.
+- .github/workflows/update-activity.yml runs on GitHub-hosted Ubuntu runners.
+- README.md stores the published result.
 
-The workflow polls at minutes 7, 17, 27, 37, 47 and 57 every hour, supports Run workflow,
-and runs when its implementation changes on main. The first push run must
-succeed before treating the automation as operational. View its logs in Actions.
-GitHub may delay or drop scheduled jobs; public repository schedules can be
-disabled after 60 days without repository activity. Re-enable in Actions if needed.
+There is no local script, local repository, Mac timer, Codex session, credential file, cache or database required by this workflow. Deleting computer copies does not stop it. It uses the ephemeral built-in GITHUB_TOKEN with contents:write, without a personal token or additional secret.
 
-All three repositories were public when configured. The built-in GITHUB_TOKEN
-has contents:write for this profile repository; public source API reads need no
-additional secret. The script uses that token for authenticated rate limits.
-If a source becomes private, the script fails without replacing the last good
-section. It intentionally refuses to publish private repository activity.
-Branch protection or repository Actions restrictions may require configuration;
-the updater never force-pushes.
+## Discovery and displayed data
 
-Counts include every author and every commit reachable from current branch tips.
-Both branch and commit endpoints are paginated (100 per page, through exhaustion).
-SHAs are deduplicated within repositories and across repositories for the headline.
-Deleted/unreachable branches are excluded. Branch tips are captured before traversal;
-concurrent pushes appear on the next poll. Dates use commit committer timestamps.
-Each successful complete poll updates the last-pulled timestamp (IST and UTC), so a timestamp refresh is committed even when counts are unchanged.
+Each refresh paginates the owner's public repository list from GitHub. New original projects and forks are discovered automatically; renamed/deleted repositories are reconciled. Private repositories are not published.
 
-Immediate cross-repository updates are not configured. A normal source push does
-not trigger this profile workflow; expect up to 10 minutes plus scheduling delay.
-Secure optional setup would use a short-lived GitHub App installation token,
-or an expiring fine-grained PAT scoped only to amar-n67/amar-n67 with Contents:
-write (required by repository_dispatch). Store it as an Actions secret in each
-source repository, never in a file. Add a trusted push workflow there to POST
-the fixed event_type "source-activity" to this profile's dispatches endpoint,
-and add repository_dispatch types: [source-activity] here. Do not execute payload
-content or expose the secret to pull-request jobs. No credential is provisioned
-or assumed by this implementation.
+Original-project activity includes every author and all current branch tips, with paginated commit traversal. Unique SHAs are deduplicated within each project and across projects in the headline total. Exact source commits are linked. Local-only work cannot appear until it is pushed.
 
-## Automatic discovery
+My projects lists originals, excluding forks and this profile repository. Forked repositories has its own independent dropdown. Both lists show latest GitHub push time in IST, including pushes to forks. Fork upstream histories are not added to original-project commit counts.
 
-Every poll paginates GET /users/amar-n67/repos (type=owner), including all owned
-public repositories, forks and archives. Newly created repositories, branches,
-commits, tags, published releases, open issues and open pull requests are reflected
-in the next successful poll. Renamed or deleted repositories are reconciled too.
-The profile repository itself is excluded to avoid self-generated commit loops.
-Empty repositories are listed with zero commits. Private repositories are excluded
-without publishing their names or activity. This is a current-state dashboard,
-not an audit feed for every GitHub event (such as comments or discussions).
-Every collection is paginated. API failures retain the previous complete README.
-No additional token is needed for public repository discovery.
+ShowTime and HospitalFlow have verified application-stack labels; other repositories use GitHub's reported language. Descriptions come from repository metadata.
 
-## Learning forks
+## Execution
 
-Public forks are automatically discovered and shown with original repositories and the profile repository in a visible all-public-repositories table. They do not contribute upstream commit, branch, issue, or release totals to the original-project activity dashboard. Only original projects receive the expensive all-branch SHA traversal. This keeps ten-minute refreshes practical with large learning libraries and preserves upstream authorship. A newly created original repository still enters the activity table automatically; a new fork enters the learning library automatically. Forking does not execute upstream code or enable its workflows.
+The workflow requests a refresh every ten minutes, supports Run workflow, and runs when the updater is changed. GitHub may delay or drop scheduled jobs; this cadence is not an exact-time guarantee. Public-repository schedules may be disabled after 60 days without repository activity. See GitHub's Actions troubleshooting documentation.
+
+Each successful fetch updates Last successfully pulled in IST. API failures leave the last published README unchanged. Only ACTIVITY:START through ACTIVITY:END is regenerated; other README content is preserved.
+
+Publishing uses the latest remote README. If another edit wins the push race, the workflow regenerates from that edit and retries, without force-pushing or rebasing generated timestamps.
+
+Immediate cross-repository dispatch is not configured. It requires a separately configured, narrowly scoped credential; a source repository's GITHUB_TOKEN cannot write to this profile repository. No additional credentials are provisioned here.
+
+## Verification
+
+Read the Actions run summary for per-project commit counts, branch counts and exact source SHAs. A successful manual or push-triggered run proves the GitHub-hosted workflow works, but does not prove a scheduled event was dispatched.

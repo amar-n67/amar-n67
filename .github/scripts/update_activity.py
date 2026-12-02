@@ -93,13 +93,15 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
     own_projects = [repo for repo in repositories if not repo.get("fork", False) and repo["name"].lower() != OWNER.lower()]
     directory = ["", "<details>", f"<summary><strong>📂 Show / hide my projects ({len(own_projects)})</strong></summary>", ""]
     def repository_table(items):
-        table = ["| Repository | Type | Languages / stack | Description |", "| :--- | :--- | :--- | :--- |"]
+        table = ["| Repository | Type | Languages / stack | Latest push (IST) | Description |", "| :--- | :--- | :--- | :--- | :--- |"]
         for repo in sorted(items, key=lambda r: r["name"].lower()):
             kind = "Fork" if repo.get("fork", False) else ("Profile" if repo["name"].lower() == OWNER.lower() else "Original")
             description = html.escape(repo.get("description") or "—").replace("|", "&#124;").replace("\n", " ")
             project_stacks = {"showtime": "C# · ASP.NET Core MVC · Razor · PostgreSQL · JavaScript · CSS", "hospitalflow": "C# · ASP.NET Core 10 · PostgreSQL (PL/pgSQL) · JavaScript · HTML · CSS"}
             language = html.escape(project_stacks.get(repo["name"].lower(), repo.get("language") or "Not reported"))
-            table.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {description} |")
+            pushed = repo.get("pushed_at")
+            pushed_ist = (datetime.fromisoformat(pushed.replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Kolkata")).strftime("%d %B %Y, %H:%M:%S IST")) if pushed else "—"
+            table.append(f"| [{repo['name']}](https://github.com/{OWNER}/{repo['name']}) | {kind} | {language} | {pushed_ist} | {description} |")
         return table
     directory += repository_table(own_projects)
     directory += ["", "</details>", ""]

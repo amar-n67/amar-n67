@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - 'README.md'
-      - '.github/scripts/update_activity.py'
+      - '.github/scripts/**'
       - '.github/workflows/update-activity.yml'
 
 permissions:
@@ -25,18 +25,29 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: main
-      - name: Generate Markdown activity
+      - name: Check repository discovery and activity calculations
+        run: python3 .github/scripts/test_update_activity.py
+      - name: Fetch live GitHub data and publish profile
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/update_activity.py
-      - name: Commit changed activity
         run: |
-          if git diff --quiet -- README.md; then
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "docs: refresh repository activity"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch origin main
+            # This is an ephemeral GitHub runner checkout, never a user's computer.
+            git reset --hard origin/main
+            python3 .github/scripts/update_activity.py
+            if git diff --quiet -- README.md; then
+              exit 0
+            fi
+            git add README.md
+            git commit -m "docs: refresh repository activity"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Profile changed during refresh; regenerating from the latest README."
+            sleep 2
+          done
+          echo "::error::Could not publish activity after three attempts."
+          exit 1
