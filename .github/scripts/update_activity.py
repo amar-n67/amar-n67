@@ -50,12 +50,15 @@ def collect(metadata):
     branches = list(pages(path + "/branches"))
     shas = set()
     latest = None
+    latest_sha = None
     for branch in branches:
         # Freeze each traversal to the captured tip, including branch names with slashes.
         for commit in pages(path + "/commits", sha=branch["commit"]["sha"]):
             shas.add(commit["sha"])
             date = commit["commit"]["committer"]["date"]
-            latest = max(latest or date, date)
+            if latest is None or date > latest:
+                latest = date
+                latest_sha = commit["sha"]
     tags = len(list(pages(path + "/tags")))
     releases = len(list(pages(path + "/releases")))
     issues = pulls = 0
@@ -64,7 +67,7 @@ def collect(metadata):
             pulls += 1
         else:
             issues += 1
-    return repo, shas, len(branches), latest, tags, releases, issues, pulls
+    return repo, shas, len(branches), latest, tags, releases, issues, pulls, latest_sha
 
 
 def render(rows, pulled_at=None, learning_repos=(), repositories=()):
@@ -75,16 +78,17 @@ def render(rows, pulled_at=None, learning_repos=(), repositories=()):
     lines = [START, "", f"**Last successfully pulled:** {local_time}", "", f"**{len(repositories)} public repositories · {len(union):,} unique commits · {sum(r[2] for r in rows)} branches · {len(rows)} original projects · {len(learning_repos)} learning forks**",
              "", "| Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (IST) |",
              "| :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |"]
-    for repo, shas, branches, latest, tags, releases, issues, pulls in rows:
+    for repo, shas, branches, latest, tags, releases, issues, pulls, latest_sha in rows:
         latest_ist = (datetime.fromisoformat(latest.replace("Z", "+00:00"))
                       .astimezone(ZoneInfo("Asia/Kolkata"))
                       .strftime("%d %B %Y, %H:%M:%S IST")) if latest else "—"
+        latest_display = f"[{latest_ist}](https://github.com/{OWNER}/{repo}/commit/{latest_sha})" if latest_sha else latest_ist
         share = len(shas) / denominator if denominator else 0
         filled = round(share * 20)
         bar = "█" * filled + "░" * (20 - filled)
-        lines.append(f"| [{repo}](https://github.com/amar-n67/{repo}) | {len(shas):,} | {branches} | `{bar}` {share:.1%} | {tags} | {releases} | {issues} | {pulls} | {latest_ist} |")
+        lines.append(f"| [{repo}](https://github.com/amar-n67/{repo}) | {len(shas):,} | {branches} | `{bar}` {share:.1%} | {tags} | {releases} | {issues} | {pulls} | {latest_display} |")
     lines += ["", "Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. Your own projects and forked repositories appear in separate dropdowns below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.",
-              "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. All displayed dates and times use IST (Asia/Kolkata, UTC+05:30). Latest commit dates are source commit dates.",
+              "", "Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. All displayed dates and times use IST (Asia/Kolkata, UTC+05:30). Latest commit dates link to the source commits. Counts reflect commits pushed to GitHub; local-only commits and unfinished edits are not included.",
               "", "[View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)", "", END]
     own_projects = [repo for repo in repositories if not repo.get("fork", False) and repo["name"].lower() != OWNER.lower()]
     directory = ["", "<details>", f"<summary><strong>📂 Show / hide my projects ({len(own_projects)})</strong></summary>", ""]
@@ -124,7 +128,17 @@ if __name__ == "__main__":
     repositories = discover()
     originals = [repo for repo in repositories if not repo.get("fork", False) and repo["name"].lower() != OWNER.lower()]
     learning = [repo for repo in repositories if repo.get("fork", False)]
-    updated = replace(original, render([collect(repo) for repo in originals], learning_repos=learning, repositories=repositories))
+    rows = [collect(repo) for repo in originals]
+    updated = replace(original, render(rows, learning_repos=learning, repositories=repositories))
     if updated != original:
         readme.write_text(updated)
 
+
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        summary = ["## Verified GitHub activity", "", "| Repository | Unique commits | Branches | Latest commit SHA |", "| --- | ---: | ---: | --- |"]
+        for row in rows:
+            summary.append(f"| {row[0]} | {len(row[1])} | {row[2]} | {row[8] or chr(8212)} |")
+        Path(summary_path).write_text("\n".join(summary) + "\n")
+    for row in rows:
+        print(f"Verified {row[0]}: {len(row[1])} unique commits, {row[2]} branches, latest {row[8]}", flush=True)
