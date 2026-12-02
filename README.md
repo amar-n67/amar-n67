@@ -109,18 +109,18 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**Last successfully pulled:** 02 December 2026, 09:11:30 IST
+**Last successfully pulled:** 02 December 2026, 23:30:06 IST
 
 **23 public repositories · 398 unique commits · 2 branches · 2 original projects · 20 learning forks**
 
 | Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (IST) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
-| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 9 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.3% | 0 | 0 | 0 | 0 | 29 November 2026, 22:43:20 IST |
-| [showTime](https://github.com/amar-n67/showTime) | 389 | 1 | `████████████████████` 97.7% | 1 | 1 | 0 | 0 | 29 November 2026, 21:32:04 IST |
+| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 9 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.3% | 0 | 0 | 0 | 0 | [29 November 2026, 22:43:20 IST](https://github.com/amar-n67/HospitalFlow/commit/c9053feb2d2a3689de162b3b633bf9e437ee1c8c) |
+| [showTime](https://github.com/amar-n67/showTime) | 389 | 1 | `████████████████████` 97.7% | 1 | 1 | 0 | 0 | [29 November 2026, 21:32:04 IST](https://github.com/amar-n67/showTime/commit/4e46476c190968940b848a2061a1015c6e666fb5) |
 
 Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. Your own projects and forked repositories appear in separate dropdowns below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
-Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. All displayed dates and times use IST (Asia/Kolkata, UTC+05:30). Latest commit dates are source commit dates.
+Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / view status](https://github.com/amar-n67/amar-n67/actions/workflows/update-activity.yml). The last-pulled timestamp is updated after each successful complete API fetch, even when counts are unchanged. All displayed dates and times use IST (Asia/Kolkata, UTC+05:30). Latest commit dates link to the source commits. Counts reflect commits pushed to GitHub; local-only commits and unfinished edits are not included.
 
 [View native GitHub contribution calendar](https://github.com/amar-n67#js-contribution-activity)
 
