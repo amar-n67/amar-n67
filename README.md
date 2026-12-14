@@ -109,14 +109,14 @@ Expanding my knowledge of frontend development, modern .NET architecture and sys
 
 <!-- ACTIVITY:START -->
 
-**Last successfully pulled:** 14 December 2026, 10:10:45 IST
+**Last successfully pulled:** 15 December 2026, 03:14:49 IST
 
-**23 public repositories · 398 unique commits · 2 branches · 2 original projects · 20 learning forks**
+**23 public repositories · 433 unique commits · 3 branches · 2 original projects · 20 learning forks**
 
 | Project | Unique commits | Branches | Commit share | Tags | Releases | Open issues | Open PRs | Latest commit (IST) |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
-| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 9 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.3% | 0 | 0 | 0 | 0 | [29 November 2026, 22:43:20 IST](https://github.com/amar-n67/HospitalFlow/commit/c9053feb2d2a3689de162b3b633bf9e437ee1c8c) |
-| [showTime](https://github.com/amar-n67/showTime) | 389 | 1 | `████████████████████` 97.7% | 1 | 1 | 0 | 0 | [29 November 2026, 21:32:04 IST](https://github.com/amar-n67/showTime/commit/4e46476c190968940b848a2061a1015c6e666fb5) |
+| [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | 9 | 1 | `░░░░░░░░░░░░░░░░░░░░` 2.1% | 0 | 0 | 0 | 0 | [29 November 2026, 22:43:20 IST](https://github.com/amar-n67/HospitalFlow/commit/c9053feb2d2a3689de162b3b633bf9e437ee1c8c) |
+| [showTime](https://github.com/amar-n67/showTime) | 424 | 2 | `████████████████████` 97.9% | 1 | 1 | 0 | 0 | [14 December 2026, 21:22:01 IST](https://github.com/amar-n67/showTime/commit/2683cc0a40d22d7ab9f7d5f99e049b1b7821063f) |
 
 Owned public repositories are discovered automatically. The activity totals cover original projects, all authors and all current branches. Your own projects and forked repositories appear in separate dropdowns below; upstream commits are not counted as original project activity. The profile repository itself is excluded to prevent updater commits from triggering endless README changes. Commit SHAs are deduplicated within each project and across projects for the headline total. Bars show each project's share of the sum of project counts.
 
@@ -131,7 +131,7 @@ Polled every 10 minutes (GitHub scheduling delays may apply). [Run manually / vi
 | Repository | Type | Languages / stack | Latest push (IST) | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | [HospitalFlow](https://github.com/amar-n67/HospitalFlow) | Original | C# · ASP.NET Core 10 · PostgreSQL (PL/pgSQL) · JavaScript · HTML · CSS | 29 November 2026, 22:43:22 IST | HospitalFlow is an intelligent hospital operations management system built with ASP.NET Core and PostgreSQL, featuring patient management, doctor appointments, hospital networks, billing, pharmacy inventory, admission and discharge, staff attendance, leave management, role-based access control, payment tracking, and activity logging. |
-| [showTime](https://github.com/amar-n67/showTime) | Original | C# · ASP.NET Core MVC · Razor · PostgreSQL · JavaScript · CSS | 29 November 2026, 21:32:06 IST | ASP.NET Core MVC ticket-booking application built with C# and PostgreSQL, featuring seat selection, bookings, payment workflows, QR tickets, refunds, and role-based administration. |
+| [showTime](https://github.com/amar-n67/showTime) | Original | C# · ASP.NET Core MVC · Razor · PostgreSQL · JavaScript · CSS | 14 December 2026, 21:22:22 IST | ASP.NET Core MVC ticket-booking application built with C# and PostgreSQL, featuring seat selection, bookings, payment workflows, QR tickets, refunds, and role-based administration. |
 
 </details>
 
